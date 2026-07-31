@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="ext-resource-dependency" content="assets/04-kappa.png">
+<meta name="ext-resource-dependency" content="assets/05-kappa-max.png">
+<meta name="ext-resource-dependency" content="assets/06-procrustes.png">
+<meta name="ext-resource-dependency" content="assets/07-frechet.png">
+<meta name="ext-resource-dependency" content="assets/08-gs-ga.png">
+<meta name="ext-resource-dependency" content="assets/09-results-heights.png">
+<meta name="ext-resource-dependency" content="assets/10-results-kappa.png">
+<meta name="ext-resource-dependency" content="assets/11-results-peak.png">
+<meta name="ext-resource-dependency" content="assets/12-results-indices.png">
+<meta name="ext-resource-dependency" content="assets/13-results-bilateral.png">
+<meta name="ext-resource-dependency" content="assets/14-results-graphs.png">
+<meta name="ext-resource-dependency" content="assets/15-lower-lid.png">
+<meta name="ext-resource-dependency" content="assets/16-lower-lid-results.png">
+<meta name="ext-resource-dependency" content="assets/17-prepost.png">
+<meta name="ext-resource-dependency" content="assets/18-save-database.png">
+<meta name="ext-resource-dependency" content="assets/19-database.png">
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0d1117"></rect><path d="M30 62c6-14 14-20 20-20s14 6 20 20" fill="none" stroke="#e2e8f0" stroke-width="5" stroke-linecap="round"></path><path d="M50 30v38" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"></path><circle cx="50" cy="42" r="5" fill="#c9924c"></circle><circle cx="30" cy="62" r="5" fill="#c9924c"></circle><circle cx="70" cy="62" r="5" fill="#c9924c"></circle></svg></template>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap">
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #0d1117; color: #e2e8f0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: #4b83f0; text-decoration: none; }
+  a:hover { color: #7ba5f6; }
+  ::selection { background: rgba(75, 131, 240, .32); }
+  :focus-visible { outline: 2px solid #4b83f0; outline-offset: 3px; border-radius: 4px; }
+  @keyframes sl-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes sl-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  @keyframes sl-fade { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
+</style>
+</helmet>
+
+<div style="min-height: 100vh; background: #0d1117; color: #e2e8f0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.7;">
+
+  <header style="position: sticky; top: 0; z-index: 60; display: flex; align-items: center; gap: 16px; padding: 12px clamp(18px, 4vw, 56px); background: rgba(17, 24, 39, .78); backdrop-filter: blur(14px); border-bottom: 1px solid #2a3555;">
+    <a href="#" onClick="{{ goOverview }}" style="display: flex; align-items: center; gap: 11px; text-decoration: none; color: #e2e8f0;">
+      <img src="assets/brand-mark.png" alt="" style="display: block; width: 27px; height: 28px; object-fit: contain; flex: none;">
+      <span style="font-weight: 700; font-size: 17px; line-height: 1.2; letter-spacing: -0.02em; white-space: nowrap;">Smart<span style="color: #94a3b8; font-weight: 500;"> Lid</span></span>
+    </a>
+    <nav style="display: none; gap: 2px; margin-left: 18px; white-space: nowrap;" data-nav="desktop">
+      <a href="#" onClick="{{ goOverview }}" style="{{ navOverview }}">Overview</a>
+      <a href="#" onClick="{{ goParams }}" style="{{ navParams }}">Parameters</a>
+      <a href="#" onClick="{{ goResults }}" style="{{ navResults }}">Results</a>
+      <a href="#" onClick="{{ goInstall }}" style="{{ navInstall }}">Download &amp; install</a>
+    </nav>
+    <div style="margin-left: auto; display: flex; align-items: center; gap: 12px;">
+      <span style="display: none; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.2; white-space: nowrap; color: #4a5568;" data-nav="meta">v{{ version }} · {{ fileSize }}</span>
+      <a href="#" onClick="{{ goInstall }}" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 12px; white-space: nowrap; background: #4b83f0; color: #ffffff; font-weight: 600; font-size: 14.5px; text-decoration: none; transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;" style-hover="background: #5f92f4; transform: translateY(-2px); box-shadow: 0 8px 22px rgba(75,131,240,.28); color: #ffffff;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"></path><path d="m7 12 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+        Download
+      </a>
+    </div>
+  </header>
+
+  <div style="display: flex; gap: 2px; overflow-x: auto; padding: 8px clamp(18px, 4vw, 56px); background: #111827; border-bottom: 1px solid #2a3555;" data-nav="mobile">
+    <a href="#" onClick="{{ goOverview }}" style="{{ navOverview }}">Overview</a>
+    <a href="#" onClick="{{ goParams }}" style="{{ navParams }}">Parameters</a>
+    <a href="#" onClick="{{ goResults }}" style="{{ navResults }}">Results</a>
+    <a href="#" onClick="{{ goInstall }}" style="{{ navInstall }}">Install</a>
+  </div>
+
+  <!-- ═════════ OVERVIEW ═════════ -->
+  <sc-if value="{{ isOverview }}" hint-placeholder-val="{{ true }}">
+  <main data-screen-label="Overview">
+
+    <section style="position: relative; overflow: hidden; padding: clamp(56px, 8vw, 108px) 0 clamp(48px, 6vw, 96px); background: #0d1117;">
+      <svg viewBox="0 0 1440 420" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; pointer-events: none; mask-image: linear-gradient(to right, transparent 0%, transparent 34%, rgba(0,0,0,.35) 46%, #000 62%); -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 34%, rgba(0,0,0,.35) 46%, #000 62%);" aria-hidden="true">
+        <path d="M-40 330 C 260 90, 560 60, 780 150 S 1180 340, 1490 190" fill="none" stroke="#4b83f0" stroke-width="2" pathLength="1" style="stroke-dasharray: 1; animation: sl-draw 2.4s cubic-bezier(.4,0,.2,1) both;"></path>
+        <path d="M-40 372 C 300 170, 600 140, 820 226 S 1200 400, 1490 262" fill="none" stroke="#8b7cf8" stroke-width="1.6" stroke-dasharray="7 9" opacity=".55" pathLength="1" style="animation: sl-fade 1.6s .6s ease both;"></path>
+      </svg>
+      <div style="position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(36px, 5vw, 56px); align-items: center; padding-left: clamp(18px, 4vw, 56px);" data-hero-grid="">
+        <div style="max-width: 620px; padding-right: 18px;">
+          <p style="margin: 0 0 18px; display: inline-flex; align-items: center; gap: 9px; padding: 6px 14px; border: 1px solid #2a3555; border-radius: 999px; background: #111827; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.4; white-space: nowrap; color: #94a3b8; animation: sl-in .5s cubic-bezier(.16,1,.3,1) both;">
+            <span style="width: 7px; height: 7px; border-radius: 50%; background: #22c55e; flex: none;"></span>Free · local · no sign-up
+          </p>
+          <h1 style="margin: 0 0 14px; font-size: clamp(40px, 6vw, 64px); line-height: 1.04; letter-spacing: -0.03em; font-weight: 700; animation: sl-in .55s .05s cubic-bezier(.16,1,.3,1) both;">Smart Lid</h1>
+          <p style="margin: 0 0 22px; font-size: clamp(20px, 2.4vw, 27px); line-height: 1.3; letter-spacing: -0.02em; font-weight: 600; color: #94a3b8; animation: sl-in .55s .1s cubic-bezier(.16,1,.3,1) both;">Quantitative eyelid contour analysis</p>
+          <p style="margin: 0 0 32px; max-width: 60ch; font-size: 18px; line-height: 1.7; color: #94a3b8; text-wrap: pretty; animation: sl-in .55s .15s cubic-bezier(.16,1,.3,1) both;">Free, local software for measuring clinical eyelid photographs. Not just height: the shape and the symmetry of the contour too, with more than 50 objective parameters.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; animation: sl-in .55s .2s cubic-bezier(.16,1,.3,1) both;">
+            <a href="#" onClick="{{ goInstall }}" style="display: inline-flex; align-items: center; gap: 9px; height: 52px; white-space: nowrap; padding: 0 26px; border-radius: 12px; background: #4b83f0; color: #ffffff; font-weight: 600; font-size: 16px; text-decoration: none; transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;" style-hover="background: #5f92f4; transform: translateY(-2px); box-shadow: 0 10px 28px rgba(75,131,240,.3); color: #ffffff;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"></path><path d="m7 12 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+              Download Smart Lid
+            </a>
+            <a href="#how-it-works" style="display: inline-flex; align-items: center; height: 52px; white-space: nowrap; padding: 0 24px; border: 1px solid #2a3555; border-radius: 12px; background: transparent; color: #e2e8f0; font-weight: 600; font-size: 16px; text-decoration: none; transition: border-color 180ms ease, background 180ms ease;" style-hover="border-color: #4b83f0; background: #111827; color: #e2e8f0;">See how it works</a>
+          </div>
+        </div>
+        <div style="position: relative; animation: sl-fade .9s .1s ease both;">
+          <div style="border: 1px solid #2a3555; border-top-left-radius: 14px; border-bottom-left-radius: 14px; border-right: 0; overflow: hidden; background: #111827; cursor: zoom-in;" onClick="{{ zoom }}">
+            <img src="assets/01-interfaz.png" data-zoom="assets/01-interfaz.png" alt="Smart Lid interface: guided workflow on the left, bilateral eyelid contour fitted on the photograph" style="display: block; width: 100%; height: auto;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="border-top: 1px solid #2a3555; border-bottom: 1px solid #2a3555; background: #111827;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); max-width: 1240px; margin: 0 auto;">
+        <sc-for list="{{ stats }}" as="s" hint-placeholder-count="4">
+          <div style="padding: 26px clamp(18px, 3vw, 34px); border-left: 1px solid #2a3555;">
+            <p style="margin: 0 0 4px; font-family: 'JetBrains Mono', monospace; font-size: clamp(26px, 3vw, 34px); font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; color: #e2e8f0;"><span data-count="{{ s.value }}" data-prefix="{{ s.prefix }}" data-suffix="{{ s.suffix }}">{{ s.prefix }}{{ s.value }}{{ s.suffix }}</span></p>
+            <p style="margin: 0; font-size: 14.5px; line-height: 1.45; color: #94a3b8;">{{ s.label }}</p>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="padding: clamp(64px, 9vw, 140px) clamp(18px, 4vw, 56px); background: #0d1117;">
+      <div style="max-width: 1100px; margin: 0 auto;">
+        <div style="max-width: 68ch;" data-reveal="">
+          <p style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: #4b83f0;">What is Smart Lid?</p>
+          <h2 style="margin: 0 0 20px; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.12; letter-spacing: -0.025em; font-weight: 700;">Free, local software for measuring clinical photographs</h2>
+          <p style="margin: 0; font-size: 18px; line-height: 1.7; color: #94a3b8; text-wrap: pretty;">Smart Lid is free, local software for measuring clinical photographs, developed for advanced quantitative assessment of the eyelid contour.</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: clamp(28px, 4vw, 56px); margin-top: clamp(48px, 6vw, 88px);">
+          <div data-reveal="">
+            <h3 style="margin: 0 0 14px; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; letter-spacing: -0.02em; font-weight: 700;">Why is it needed?</h3>
+            <p style="margin: 0 0 16px; font-size: 17px; line-height: 1.7; color: #94a3b8; text-wrap: pretty;">The margin-reflex distance (MRD1) is still today the parameter most widely used to describe upper eyelid position, in both ptosis and eyelid retraction. Yet it is well known that two eyelids with an identical MRD1 can have morphologically very different contours.</p>
+            <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #e2e8f0; text-wrap: pretty;">Contour shape matters because it encodes clinical information that MRD1 ignores.</p>
+          </div>
+          <div data-reveal="">
+            <h3 style="margin: 0 0 14px; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; letter-spacing: -0.02em; font-weight: 700;">How Smart Lid solves it</h3>
+            <p style="margin: 0 0 20px; font-size: 17px; line-height: 1.7; color: #94a3b8; text-wrap: pretty;">Smart Lid makes it possible to assess, globally and objectively, not only eyelid height but the contour itself.</p>
+            <a href="#" onClick="{{ goParams }}" style="display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px;">See the parameters
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <figure style="margin: clamp(40px, 5vw, 72px) 0 0; cursor: zoom-in;" onClick="{{ zoom }}" data-reveal="">
+          <img src="assets/05-kappa-max.png" data-zoom="assets/05-kappa-max.png" alt="Two eyelid contours with the same MRD1 of 4.45 mm: a regular contour with κ_max 0.10 mm⁻¹ and a focally irregular one with κ_max 2.75 mm⁻¹" style="display: block; width: 100%; height: auto;">
+          <figcaption style="margin-top: 10px; font-size: 15px; color: #94a3b8;">Same MRD1 — 4.45 mm in both eyelids. To the classic measurement they are identical; the curvature tells them apart.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="how-it-works" style="padding: clamp(64px, 9vw, 140px) clamp(18px, 4vw, 56px); background: #111827; border-top: 1px solid #2a3555; border-bottom: 1px solid #2a3555;">
+      <div style="max-width: 1100px; margin: 0 auto;">
+        <div style="max-width: 68ch;" data-reveal="">
+          <p style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: #4b83f0;">How does it work?</p>
+          <h2 style="margin: 0 0 20px; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.12; letter-spacing: -0.025em; font-weight: 700;">Is it easy?</h2>
+          <p style="margin: 0; font-size: 18px; line-height: 1.7; color: #94a3b8; text-wrap: pretty;">The program fits curves — cubic Bézier or cubic splines — to the eyelid contour semi-automatically. All the user has to do is mark a few reference points on the photograph. The program does the rest.</p>
+        </div>
+
+        <div style="margin-top: clamp(36px, 4vw, 56px); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 4vw, 44px); align-items: start;" data-two-col="">
+          <div data-reveal="">
+            <div style="border: 1px solid #2a3555; border-radius: 12px; overflow: hidden; background: #0d1117; cursor: zoom-in;" onClick="{{ zoom }}">
+              <img src="assets/02-bezier-points.png" data-zoom="assets/02-bezier-points.png" alt="Four Bézier control points marked on each upper eyelid" style="display: block; width: 100%; height: auto;">
+            </div>
+            <p style="margin: 14px 0 0; font-size: 16.5px; line-height: 1.7; color: #94a3b8; max-width: 60ch; text-wrap: pretty;">Four control points per eyelid, and the curve is fitted. From that single measurement the program derives every parameter.</p>
+          </div>
+          <div data-reveal="" style="display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 24px; align-items: start;">
+            <div style="border: 1px solid #2a3555; border-radius: 12px; overflow: hidden; background: #0d1117; cursor: zoom-in;" onClick="{{ zoom }}">
+              <img src="assets/03-workflow.png" data-zoom="assets/03-workflow.png" alt="The guided workflow panel with each completed step ticked in green" style="display: block; width: 100%; height: auto;">
+            </div>
+            <p style="margin: 0; font-size: 16.5px; line-height: 1.7; color: #94a3b8; text-wrap: pretty;">The workflow is guided step by step: the program always indicates what has to be marked next, and does not let you move on until the current step is complete.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: clamp(64px, 9vw, 140px) clamp(18px, 4vw, 56px); background: #0d1117;">
+      <div style="max-width: 1100px; margin: 0 auto;">
+        <div style="max-width: 68ch;" data-reveal="">
+          <p style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: #4b83f0;">Which quantitative parameters does Smart Lid produce?</p>
+          <h2 style="margin: 0 0 20px; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.12; letter-spacing: -0.025em; font-weight: 700;">More than 50 parameters, in four families</h2>
+          <p style="margin: 0; font-size: 18px; line-height: 1.7; color: #94a3b8; text-wrap: pretty;">The program produces more than 50 quantitative parameters, grouped into four families.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin-top: clamp(36px, 4vw, 56px);">
+          <sc-for list="{{ families }}" as="f" hint-placeholder-count="4">
+            <div data-reveal="" style="padding: 28px; background: #1a2035; border: 1px solid #2a3555; border-radius: 16px; transition: border-color 180ms ease, transform 180ms ease, background 180ms ease;" style-hover="border-color: #4b83f0; transform: translateY(-2px); background: #1e2845;">
+              <div style="margin-bottom: 18px; color: #4b83f0;">{{ f.icon }}</div>
+              <h3 style="margin: 0 0 10px; font-size: 20px; line-height: 1.25; letter-spacing: -0.015em; font-weight: 700;">{{ f.title }}</h3>
+              <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #94a3b8; text-wrap: pretty;">{{ f.body }}</p>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: clamp(64px, 9vw, 140px) clamp(18px, 4vw, 56px); background: #111827; border-top: 1px solid #2a3555; border-bottom: 1px solid #2a3555;">
+      <div style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: clamp(32px, 4vw, 64px); align-items: center;">
+        <div data-reveal="">
+          <p style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: #4b83f0;">Normative base</p>
+          <h2 style="margin: 0 0 20px; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.12; letter-spacing: -0.025em; font-weight: 700;">A purpose-built normative base</h2>
+          <p style="margin: 0; font-size: 18px; line-height: 1.7; color: #94a3b8; text-wrap: pretty;">To know what is normal you need a reference. Smart Lid includes a normative curve built from <span style="font-family: &quot;JetBrains Mono&quot;, monospace; color: rgb(226, 232, 240);">184</span> eyelids of <span style="font-family: &quot;JetBrains Mono&quot;, monospace; color: rgb(226, 232, 240);">92</span> healthy subjects, with its 95 % confidence band. Every measurement is compared against it automatically, and the program flags which parameters fall outside normal limits.</p>
+        </div>
+        <div data-reveal="" style="border: 1px solid #2a3555; border-radius: 12px; overflow: hidden; background: #0d1117; cursor: zoom-in;" onClick="{{ zoom }}">
+          <img src="assets/14-results-graphs.png" data-zoom="assets/14-results-graphs.png" alt="Both contours overlaid on the 95 % normative band, with derivative and curvature plots" style="display: block; width: 100%; height: auto;">
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: clamp(72px, 10vw, 160px) clamp(18px, 4vw, 56px); background: #0d1117;">
+      <div style="max-width: 900px; margin: 0 auto; text-align: center;" data-reveal="">
+        <div style="display: inline-flex; align-items: center; justify-content: center; width: 60px; height: 60px; margin-bottom: 28px; border: 1px solid #2a3555; border-radius: 16px; background: #1a2035; color: #4b83f0;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2.5"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </div>
+        <h2 style="margin: 0 auto 24px; max-width: 24ch; font-size: clamp(30px, 4.4vw, 48px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 700; text-wrap: pretty;">Your photographs never leave your computer</h2>
+        <p style="margin: 0 auto 20px; max-width: 66ch; font-size: 18px; line-height: 1.75; color: #94a3b8; text-wrap: pretty;">Smart Lid is local software: it is installed and runs on your own machine. Photographs are not uploaded to any cloud, are not sent to any server and never travel over the internet. Results are stored in a database that also lives on your computer, under your control.</p>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 44px; text-align: left;">
+          <div style="padding: 26px; background: #1a2035; border: 1px solid #2a3555; border-radius: 16px;">
+            <h3 style="margin: 0 0 8px; font-size: 18px; letter-spacing: -0.015em; font-weight: 700;">Security</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #94a3b8; text-wrap: pretty;">Because they never leave the machine, clinical images stay inside the environment that already complies with your institution's data protection rules, and no transfer of personal data to third parties is created.</p>
+          </div>
+          <div style="padding: 26px; background: #1a2035; border: 1px solid #2a3555; border-radius: 16px;">
+            <h3 style="margin: 0 0 8px; font-size: 18px; letter-spacing: -0.015em; font-weight: 700;">Independence</h3>
+            <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #94a3b8; text-wrap: pretty;">The program works offline, needs no user account and no registration, and the data you build up is yours and exportable at any time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: clamp(64px, 9vw, 140px) clamp(18px, 4vw, 56px); background: #111827; border-top: 1px solid #2a3555; border-bottom: 1px solid #2a3555;">
+      <div style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: clamp(32px, 4vw, 64px); align-items: start;">
+        <div data-reveal="">
+          <p style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: #4b83f0;">Who is Smart Lid for?</p>
+          <h2 style="margin: 0 0 20px; font-size: clamp(26px, 3.2vw, 36px); line-height: 1.14; letter-spacing: -0.025em; font-weight: 700;">Oculoplastic surgeons and researchers</h2>
+          <p style="margin: 0; font-size: 18px; line-height: 1.7; color: #94a3b8; text-wrap: pretty;">For oculoplastic surgeons. And for any researcher who wants to publish results of eyelid surgery, or of treatments that may affect eyelid height or shape.</p>
+        </div>
+        <div data-reveal="">
+          <p style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: #4b83f0;">What does Smart Lid add?</p>
+          <div style="display: grid; gap: 0;">
+            <p style="margin: 0; padding: 16px 0; border-bottom: 1px solid #2a3555; font-size: 16.5px; line-height: 1.65; color: #94a3b8; text-wrap: pretty;">Photograph analysis software is now necessary in order to take eyelid measurements. Until now this has been done by hand, with software not designed for the purpose.</p>
+            <p style="margin: 0; padding: 16px 0; border-bottom: 1px solid #2a3555; font-size: 16.5px; line-height: 1.65; color: #e2e8f0; text-wrap: pretty;">Smart Lid is the first purpose-built program that allows quantitative analysis of eyelid position and shape, free of charge.</p>
+            <p style="margin: 0; padding: 16px 0; border-bottom: 1px solid #2a3555; font-size: 16.5px; line-height: 1.65; color: #94a3b8; text-wrap: pretty;">Alongside the program, tools and parameters have been developed for the quantitative analysis of shape — curvature, irregularity, peaks — and of symmetry between the right and left eyes.</p>
+            <p style="margin: 0; padding: 16px 0; font-size: 16.5px; line-height: 1.65; color: #94a3b8; text-wrap: pretty;">And a normative base has been created that makes it possible to establish which eyelids fall outside normal limits.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: clamp(72px, 10vw, 150px) clamp(18px, 4vw, 56px); background: #0d1117;">
+      <div style="max-width: 760px; margin: 0 auto; text-align: center;" data-reveal="">
+        <h2 style="margin: 0 0 18px; font-size: clamp(30px, 4.2vw, 44px); line-height: 1.1; letter-spacing: -0.03em; font-weight: 700;">Download Smart Lid</h2>
+        <p style="margin: 0 auto 32px; max-width: 60ch; font-size: 18px; line-height: 1.7; color: #94a3b8; text-wrap: pretty;">Smart Lid comes as an installer. Nothing else needs to be installed: no Python, no libraries, no configuration. Run the installer and the program is ready to use.</p>
+        <a href="{{ downloadUrl }}" style="display: inline-flex; align-items: center; gap: 10px; height: 52px; white-space: nowrap; padding: 0 30px; border-radius: 12px; background: #4b83f0; color: #ffffff; font-weight: 600; font-size: 16.5px; text-decoration: none; transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;" style-hover="background: #5f92f4; transform: translateY(-2px); box-shadow: 0 10px 28px rgba(75,131,240,.3); color: #ffffff;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"></path><path d="m7 12 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+          Download Smart Lid
+        </a>
+        <p style="margin: 16px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: #4a5568;">Free · No sign-up · No user account</p>
+        <p style="margin: 8px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: #4a5568;">v{{ version }} · {{ fileSize }} · {{ platform }}</p>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ═════════ PARAMETERS ═════════ -->
+  <sc-if value="{{ isParams }}" hint-placeholder-val="{{ true }}">
+  <main data-screen-label="Parameters" style="background: #0d1117;">
+    <section style="padding: clamp(52px, 7vw, 104px) clamp(18px, 4vw, 56px) clamp(32px, 4vw, 56px);">
+      <div style="max-width: 1100px; margin: 0 auto;">
+        <p style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: #4b83f0;">Example parameters</p>
+        <h1 style="margin: 0 0 20px; max-width: 26ch; font-size: clamp(34px, 5vw, 54px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 700; text-wrap: pretty;">Examples of parameters measured by Smart Lid</h1>
+        <p style="margin: 0; max-width: 68ch; font-size: 18px; line-height: 1.7; color: #94a3b8; text-wrap: pretty;">Some of the parameters the program computes automatically with every measurement.</p>
+      </div>
+    </section>
+
+    <sc-for list="{{ figures }}" as="fig" hint-placeholder-count="5">
+      <section style="{{ fig.sectionStyle }}">
+        <div style="max-width: 1100px; margin: 0 auto;" data-reveal="">
+          <h2 style="margin: 0 0 12px; font-size: clamp(24px, 3vw, 32px); line-height: 1.16; letter-spacing: -0.025em; font-weight: 700;">{{ fig.title }}</h2>
+          <p style="margin: 0 0 20px; max-width: 68ch; font-size: 17px; line-height: 1.7; color: #94a3b8; text-wrap: pretty;">{{ fig.body }}</p>
+          <sc-if value="{{ fig.hasSource }}" hint-placeholder-val="{{ false }}">
+            <p style="margin: 0 0 24px; padding-left: 16px; border-left: 2px solid #2a3555; max-width: 74ch; font-size: 14.5px; line-height: 1.65; color: #94a3b8;">
+              <span style="display: block; margin-bottom: 3px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #4b83f0;">{{ fig.sourceLabel }}</span>
+              {{ fig.source }}
+              <a href="{{ fig.sourceHref }}" target="_blank" rel="noopener" style="color: #4b83f0;">{{ fig.sourceDoi }}</a>
+            </p>
+          </sc-if>
+          <div style="margin-top: 8px; overflow-x: auto; cursor: zoom-in;" onClick="{{ zoom }}">
+            <img src="{{ fig.src }}" data-zoom="{{ fig.src }}" alt="{{ fig.alt }}" style="display: block; width: 100%; min-width: 520px; height: auto;">
+          </div>
+        </div>
+      </section>
+    </sc-for>
+
+    <section style="padding: clamp(48px, 6vw, 96px) clamp(18px, 4vw, 56px) clamp(72px, 9vw, 140px); background: #0d1117;">
+      <div style="max-width: 1100px; margin: 0 auto; padding: 32px; background: #1a2035; border: 1px solid #2a3555; border-radius: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px;" data-reveal="">
+        <div style="flex: 1 1 320px;">
+          <h2 style="margin: 0 0 8px; font-size: 22px; letter-spacing: -0.02em; font-weight: 700;">See them applied to a real measurement</h2>
+          <p style="margin: 0; font-size: 16.5px; line-height: 1.65; color: #94a3b8;">Every parameter arrives with its normal range, its position in the distribution and its classification.</p>
+        </div>
+        <a href="#" onClick="{{ goResults }}" style="display: inline-flex; align-items: center; gap: 9px; height: 48px; white-space: nowrap; padding: 0 22px; border: 1px solid #2a3555; border-radius: 12px; color: #e2e8f0; font-weight: 600; font-size: 16px; text-decoration: none; transition: border-color 180ms ease, background 180ms ease;" style-hover="border-color: #4b83f0; background: #1e2845; color: #e2e8f0;">What the report shows
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg>
+        </a>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ═════════ RESULTS ═════════ -->
+  <sc-if value="{{ isResults }}" hint-placeholder-val="{{ true }}">
+  <main data-screen-label="Results" style="background: #0d1117;">
+    <section style="padding: clamp(52px, 7vw, 104px) clamp(18px, 4vw, 56px) clamp(28px, 4vw, 44px);">
+      <div style="max-width: 1100px; margin: 0 auto;">
+        <p style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: #4b83f0;">The report</p>
+        <h1 style="margin: 0 0 20px; max-width: 28ch; font-size: clamp(34px, 5vw, 54px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 700; text-wrap: pretty;">What Smart Lid shows you about every eyelid</h1>
+        <p style="margin: 0 0 28px; max-width: 68ch; font-size: 18px; line-height: 1.7; color: #94a3b8; text-wrap: pretty;">Every measurement produces a full report, with all values compared against the normative base and a traffic light that shows at a glance what is inside and what is outside normal limits.</p>
+        <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #94a3b8;">
+          <span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #22c55e;"></span>Normal</span>
+          <span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #f59e0b;"></span>Borderline</span>
+          <span style="display: inline-flex; align-items: center; gap: 8px;"><span style="width: 9px; height: 9px; border-radius: 50%; background: #f87171;"></span>Pathological</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: 0 clamp(18px, 4vw, 56px) clamp(72px, 9vw, 140px);">
+      <div style="max-width: 1100px; margin: 0 auto;">
+        <div style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 14px; border-bottom: 1px solid #2a3555; margin-bottom: 32px;">
+          <sc-for list="{{ resultTabs }}" as="t" hint-placeholder-count="9">
+            <button onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button>
+          </sc-for>
+        </div>
+        <div key="{{ activeTab.label }}" style="animation: sl-in .4s cubic-bezier(.16,1,.3,1) both;">
+          <h2 style="margin: 0 0 12px; font-size: clamp(24px, 3vw, 32px); line-height: 1.16; letter-spacing: -0.025em; font-weight: 700;">{{ activeTab.title }}</h2>
+          <p style="margin: 0 0 28px; max-width: 68ch; font-size: 17px; line-height: 1.7; color: #94a3b8; text-wrap: pretty;">{{ activeTab.body }}</p>
+          <div style="{{ activeTab.gridStyle }}">
+            <sc-for list="{{ activeTab.shots }}" as="sh" hint-placeholder-count="1">
+              <div style="border: 1px solid #2a3555; border-radius: 12px; overflow: auto; background: #111827; cursor: zoom-in; max-width: {{ sh.maxWidth }};" onClick="{{ zoom }}">
+                <img src="{{ sh.src }}" data-zoom="{{ sh.src }}" alt="{{ sh.alt }}" style="display: block; width: 100%; min-width: {{ sh.minWidth }}; height: auto;">
+              </div>
+            </sc-for>
+          </div>
+          <p style="margin: 14px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #4a5568;">Click any screenshot to enlarge it.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <!-- ═════════ DOWNLOAD & INSTALL ═════════ -->
+  <sc-if value="{{ isInstall }}" hint-placeholder-val="{{ true }}">
+  <main data-screen-label="Download and install" style="background: #0d1117;">
+    <section style="padding: clamp(52px, 7vw, 104px) clamp(18px, 4vw, 56px) clamp(48px, 6vw, 88px);">
+      <div style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: clamp(32px, 4vw, 64px); align-items: start;">
+        <div>
+          <p style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: #4b83f0;">Download</p>
+          <h1 style="margin: 0 0 20px; font-size: clamp(34px, 5vw, 54px); line-height: 1.06; letter-spacing: -0.03em; font-weight: 700;">Download Smart Lid</h1>
+          <p style="margin: 0 0 30px; max-width: 60ch; font-size: 18px; line-height: 1.7; color: #94a3b8; text-wrap: pretty;">Smart Lid comes as an installer. Nothing else needs to be installed: no Python, no libraries, no configuration. Run the installer and the program is ready to use.</p>
+          <a href="{{ downloadUrl }}" style="display: inline-flex; align-items: center; gap: 10px; height: 52px; white-space: nowrap; padding: 0 28px; border-radius: 12px; background: #4b83f0; color: #ffffff; font-weight: 600; font-size: 16.5px; text-decoration: none; transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;" style-hover="background: #5f92f4; transform: translateY(-2px); box-shadow: 0 10px 28px rgba(75,131,240,.3); color: #ffffff;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"></path><path d="m7 12 5 5 5-5"></path><path d="M5 21h14"></path></svg>
+            Download Smart Lid
+          </a>
+          <p style="margin: 16px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: #4a5568;">Free · No sign-up · No user account</p>
+          <p style="margin: 8px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: #4a5568;">v{{ version }} · {{ fileSize }} · {{ platform }}</p>
+        </div>
+        <div style="padding: 30px; background: #1a2035; border: 1px solid #2a3555; border-radius: 16px;">
+          <h2 style="margin: 0 0 18px; font-size: 20px; letter-spacing: -0.02em; font-weight: 700;">How to install Smart Lid</h2>
+          <ol style="margin: 0; padding: 0; list-style: none; display: grid; gap: 2px;">
+            <sc-for list="{{ installSteps }}" as="st" hint-placeholder-count="4">
+              <li style="display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid #2a3555;">
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #4b83f0;">{{ st.n }}</span>
+                <span style="font-size: 16.5px; line-height: 1.6;">{{ st.text }}</span>
+              </li>
+            </sc-for>
+          </ol>
+          <p style="margin: 18px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.6; color: #4a5568;">Step screenshots to be added once the installer build is final.</p>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: clamp(56px, 8vw, 120px) clamp(18px, 4vw, 56px); background: #111827; border-top: 1px solid #2a3555; border-bottom: 1px solid #2a3555;">
+      <div style="max-width: 1100px; margin: 0 auto;">
+        <div style="max-width: 68ch; margin-bottom: clamp(32px, 4vw, 52px);" data-reveal="">
+          <p style="margin: 0 0 14px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: #4b83f0;">The measurement</p>
+          <h2 style="margin: 0 0 18px; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.12; letter-spacing: -0.025em; font-weight: 700;">How a measurement is taken</h2>
+          <p style="margin: 0; font-size: 18px; line-height: 1.7; color: #94a3b8; text-wrap: pretty;">A complete measurement takes less than a minute. The program guides every step and will not move on until the previous one is done.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: clamp(28px, 4vw, 52px); align-items: start;">
+          <ol style="margin: 0; padding: 0; list-style: none; display: grid; gap: 2px;" data-reveal="">
+            <sc-for list="{{ measureSteps }}" as="ms" hint-placeholder-count="8">
+              <li style="display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 13px 0; border-bottom: 1px solid #2a3555;">
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #4b83f0;">{{ ms.n }}</span>
+                <span style="font-size: 16.5px; line-height: 1.6;">{{ ms.text }}</span>
+              </li>
+            </sc-for>
+          </ol>
+          <div data-reveal="">
+            <div style="border: 1px solid #2a3555; border-radius: 12px; overflow: hidden; background: #0d1117; cursor: zoom-in;" onClick="{{ zoom }}">
+              <img src="assets/20-step-guide.png" data-zoom="assets/20-step-guide.png" alt="The step-by-step guide panel telling the user exactly what to mark next" style="display: block; width: 100%; height: auto;">
+            </div>
+            <p style="margin: 14px 0 0; font-size: 16.5px; line-height: 1.65; color: #94a3b8; text-wrap: pretty;">At each step the program states exactly what has to be marked, and in what order.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding: clamp(56px, 8vw, 120px) clamp(18px, 4vw, 56px);">
+      <div style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">
+        <div data-reveal="" style="padding: 26px; background: #1a2035; border: 1px solid #2a3555; border-radius: 16px;">
+          <h3 style="margin: 0 0 8px; font-size: 18px; letter-spacing: -0.015em; font-weight: 700;">Runs offline</h3>
+          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #94a3b8;">No account, no registration, no internet connection needed at any point.</p>
+        </div>
+        <div data-reveal="" style="padding: 26px; background: #1a2035; border: 1px solid #2a3555; border-radius: 16px;">
+          <h3 style="margin: 0 0 8px; font-size: 18px; letter-spacing: -0.015em; font-weight: 700;">Your own database</h3>
+          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #94a3b8;">Measurements stay on your computer, searchable and exportable to Excel whenever you need them.</p>
+        </div>
+        <div data-reveal="" style="padding: 26px; background: #1a2035; border: 1px solid #2a3555; border-radius: 16px;">
+          <h3 style="margin: 0 0 8px; font-size: 18px; letter-spacing: -0.015em; font-weight: 700;">Free of charge</h3>
+          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #94a3b8;">Developed as a research tool at a public hospital, and free to use.</p>
+        </div>
+        <div data-reveal style="padding: 26px; background: #1a2035; border: 1px solid #2a3555; border-radius: 16px;">
+          <h3 style="margin: 0 0 8px; font-size: 18px; letter-spacing: -0.015em; font-weight: 700;">Questions or problems</h3>
+          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #94a3b8;">Write to <a href="mailto:smartlid.project@gmail.com" style="word-break: break-all;">smartlid.project@gmail.com</a> — bug reports and collaboration enquiries are welcome.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  </sc-if>
+
+  <footer style="padding: clamp(44px, 6vw, 80px) clamp(18px, 4vw, 56px) 40px; background: #111827; border-top: 1px solid #2a3555;">
+    <div style="max-width: 1100px; margin: 0 auto;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; align-items: start;">
+        <div>
+          <img src="assets/brand-wordmark.png" alt="Smart Lid — eyelid contour analysis" style="display: block; width: 232px; max-width: 100%; height: auto; margin-bottom: 18px;">
+          <p style="margin: 0; font-size: 15px; line-height: 1.65; color: #94a3b8; max-width: 34ch;">Quantitative eyelid contour analysis. Free, local software for clinical photographs.</p>
+        </div>
+        <div>
+          <p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #4a5568;">Site</p>
+          <div style="display: grid; gap: 8px; font-size: 15px;">
+            <a href="#" onClick="{{ goOverview }}" style="color: #94a3b8;" style-hover="color: #e2e8f0;">Overview</a>
+            <a href="#" onClick="{{ goParams }}" style="color: #94a3b8;" style-hover="color: #e2e8f0;">Parameters</a>
+            <a href="#" onClick="{{ goResults }}" style="color: #94a3b8;" style-hover="color: #e2e8f0;">Results</a>
+            <a href="#" onClick="{{ goInstall }}" style="color: #94a3b8;" style-hover="color: #e2e8f0;">Download &amp; install</a>
+          </div>
+        </div>
+        <div>
+          <p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #4a5568;">Developed at</p>
+          <p style="margin: 0 0 20px; font-size: 15px; line-height: 1.7; color: #94a3b8;">Dr Joaquín Alonso Ciria<br>Oculoplastic Unit<br>Hospital Universitario Ramón y Cajal<br>IRYCIS, Madrid</p>
+          <p style="margin: 0 0 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #4a5568;">Contact</p>
+          <a href="mailto:smartlid.project@gmail.com" style="font-size: 15px; word-break: break-all;">smartlid.project@gmail.com</a>
+        </div>
+      </div>
+      <p style="margin: 40px 0 0; padding-top: 22px; border-top: 1px solid #2a3555; max-width: 80ch; font-size: 13.5px; line-height: 1.7; color: #4a5568;">Smart Lid is a measurement and research tool. The results it produces do not replace the ophthalmologist's clinical judgement and do not by themselves constitute a diagnosis.</p>
+    </div>
+  </footer>
+
+  <sc-if value="{{ hasZoom }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeZoom }}" style="position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: clamp(14px, 3vw, 44px); background: rgba(5, 8, 14, .9); backdrop-filter: blur(6px); cursor: zoom-out; animation: sl-fade .2s ease both; overflow: auto;">
+      <img src="{{ zoomSrc }}" alt="Enlarged screenshot" style="display: block; max-width: 100%; border: 1px solid #2a3555; border-radius: 12px; animation: sl-in .28s cubic-bezier(.16,1,.3,1) both;">
+      <button onClick="{{ closeZoom }}" style="position: fixed; top: 18px; right: 18px; width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid #2a3555; border-radius: 12px; background: #111827; color: #e2e8f0; cursor: pointer; transition: border-color 180ms ease;" style-hover="border-color: #4b83f0;" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      </button>
+    </div>
+  </sc-if>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;version&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;1.0&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Release&quot;},&quot;fileSize&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;installer size TBC&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Release&quot;},&quot;platform&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Windows 10/11&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Release&quot;},&quot;downloadUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Release&quot;},&quot;motion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;full&quot;,&quot;reduced&quot;],&quot;default&quot;:&quot;full&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Behaviour&quot;}}">
+const ico = d => React.createElement('svg', { width: 26, height: 26, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2.75, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true' },
+  d.map((p, i) => React.createElement('path', { key: i, d: p })));
+
+class Component extends DCLogic {
+  state = { page: 'overview', tab: 0, zoomSrc: null };
+
+  componentDidMount() {
+    this.seen = new WeakSet();
+    this.onKey = e => { if (e.key === 'Escape' && this.state.zoomSrc) this.setState({ zoomSrc: null }); };
+    window.addEventListener('keydown', this.onKey);
+    this.applyResponsive();
+    this.onResize = () => this.applyResponsive();
+    window.addEventListener('resize', this.onResize);
+    this.setupMotion();
+  }
+  componentDidUpdate() { this.applyResponsive(); this.setupMotion(); }
+  componentWillUnmount() {
+    window.removeEventListener('keydown', this.onKey);
+    window.removeEventListener('resize', this.onResize);
+    if (this.io) this.io.disconnect();
+  }
+
+  get reduced() {
+    return (this.props.motion ?? 'full') === 'reduced' ||
+      (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
+  applyResponsive() {
+    const w = window.innerWidth;
+    const wide = w >= 1080;
+    document.querySelectorAll('[data-nav="desktop"]').forEach(el => { el.style.display = wide ? 'flex' : 'none'; });
+    document.querySelectorAll('[data-nav="mobile"]').forEach(el => { el.style.display = wide ? 'none' : 'flex'; });
+    document.querySelectorAll('[data-nav="meta"]').forEach(el => { el.style.display = w >= 1180 ? 'inline' : 'none'; });
+    document.querySelectorAll('[data-hero-grid]').forEach(el => { el.style.gridTemplateColumns = w >= 940 ? 'minmax(0, 1.02fr) minmax(0, 1.1fr)' : 'minmax(0, 1fr)'; });
+    document.querySelectorAll('[data-two-col]').forEach(el => { el.style.gridTemplateColumns = w >= 940 ? 'minmax(0, 1.35fr) minmax(0, 1fr)' : 'minmax(0, 1fr)'; });
+  }
+
+  setupMotion() {
+    const reveals = [...document.querySelectorAll('[data-reveal]')].filter(el => !this.seen.has(el));
+    const counters = [...document.querySelectorAll('[data-count]')].filter(el => !this.seen.has(el));
+    if (this.reduced) { reveals.concat(counters).forEach(el => this.seen.add(el)); return; }
+
+    reveals.forEach(el => {
+      this.seen.add(el);
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(16px)';
+      el.style.transition = 'opacity 450ms cubic-bezier(.16,1,.3,1), transform 450ms cubic-bezier(.16,1,.3,1)';
+    });
+    counters.forEach(el => { this.seen.add(el); el.textContent = (el.dataset.prefix || '') + '0' + (el.dataset.suffix || ''); });
+
+    if (!this.io) {
+      this.io = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (!en.isIntersecting) return;
+          const el = en.target;
+          this.io.unobserve(el);
+          if (el.hasAttribute('data-count')) this.countUp(el);
+          else {
+            const group = el.parentElement ? [...el.parentElement.children].filter(c => c.hasAttribute('data-reveal')) : [el];
+            const i = Math.max(0, group.indexOf(el));
+            setTimeout(() => { el.style.opacity = '1'; el.style.transform = 'none'; }, Math.min(i, 6) * 60);
+          }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    }
+    reveals.concat(counters).forEach(el => this.io.observe(el));
+    clearTimeout(this.failsafe);
+    this.failsafe = setTimeout(() => {
+      document.querySelectorAll('[data-reveal]').forEach(el => { el.style.opacity = '1'; el.style.transform = 'none'; });
+    }, 4000);
+  }
+
+  countUp(el) {
+    const target = parseFloat(el.dataset.count) || 0;
+    const suffix = el.dataset.suffix || '';
+    const prefix = el.dataset.prefix || '';
+    if (target <= 4) { el.textContent = prefix + target + suffix; return; }
+    const t0 = performance.now();
+    const step = now => {
+      const p = Math.min(1, (now - t0) / 900);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = prefix + Math.round(target * eased) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  go(page) {
+    return e => {
+      if (e) e.preventDefault();
+      this.setState({ page, tab: 0 });
+      window.scrollTo({ top: 0, behavior: this.reduced ? 'auto' : 'smooth' });
+    };
+  }
+
+  zoom = e => {
+    const img = e.currentTarget.querySelector('img[data-zoom]') || (e.target.dataset && e.target.dataset.zoom ? e.target : null);
+    const src = img && img.dataset ? img.dataset.zoom : null;
+    if (src) this.setState({ zoomSrc: src });
+  };
+  closeZoom = e => { if (e) { e.preventDefault(); e.stopPropagation(); } this.setState({ zoomSrc: null }); };
+
+  navStyle(active) {
+    return [
+      'padding: 9px 15px', 'border-radius: 10px', 'font-size: 14.5px', 'font-weight: ' + (active ? '600' : '500'),
+      'white-space: nowrap', 'text-decoration: none', 'transition: background 180ms ease, color 180ms ease',
+      'color: ' + (active ? '#e2e8f0' : '#94a3b8'),
+      'background: ' + (active ? '#1e2845' : 'transparent')
+    ].join('; ');
+  }
+
+  renderVals() {
+    const { page, tab, zoomSrc } = this.state;
+    const version = this.props.version ?? '1.0';
+    const fileSize = this.props.fileSize ?? 'installer size TBC';
+    const platform = this.props.platform ?? 'Windows 10/11';
+    const downloadUrl = this.props.downloadUrl ?? '#';
+
+    const figures = [
+      { src: 'assets/04-kappa.png', title: 'κ · contour curvature',
+        alt: 'Curvature κ computed along the eyelid contour, with the osculating circle at a sample point',
+        body: 'At every point of the eyelid the program finds the circle that best fits the curve. κ is the inverse of its radius: where the contour is smooth the circle is large and κ is small; where there is an irregularity the circle tightens and κ shoots up. It is the mathematical way of saying "how sharply does the eyelid bend here".' },
+      { src: 'assets/05-kappa-max.png', title: 'κ_max · the most deformed point',
+        alt: 'A regular contour and a focally irregular contour, both with MRD1 4.45 mm, with κ_max 0.10 and 2.75 mm⁻¹',
+        body: 'The two eyelids in the image have exactly the same MRD1: 4.45 mm. To the classic measurement they are identical. κ_max is the maximum curvature along the contour, and it tells the regular eyelid apart from the one with a focal irregularity.' },
+      { src: 'assets/06-procrustes.png', title: 'Procrustes fluctuating · pure deformation',
+        alt: 'Procrustes superimposition removing position, size and orientation to leave only shape deformation',
+        body: 'An eyelid sitting higher, a slightly rotated photograph or a larger eye are not differences in shape. Procrustes analysis removes position, size and orientation, and measures only what is left: the real deformation of the contour.' },
+      { src: 'assets/07-frechet.png', title: 'Fréchet distance · the worst case',
+        alt: 'Fréchet distance between the patient contour and the normative curve, with the maximum separation marked',
+        body: 'The separation between the patient\u2019s contour and the normative curve is measured all along the way, and the largest of them is taken. It answers one concrete question: how far does this eyelid depart from the norm where it departs the most?' },
+      { src: 'assets/08-gs-ga.png', title: 'GS and GA · norm and symmetry',
+        sourceLabel: 'Developed and validated by Huelin et al.',
+        source: 'Huelin FJ, Sales-Sanz M, Ye-Zhu C, Cruz AAV, Muñoz-Negrete FJ, Rebolleda G. Bézier curves as a total approach to measure the upper lid contour: redefining clinical outcomes in palpebral surgery. Br J Ophthalmol 2023;107:6–11. ',
+        sourceDoi: 'doi:10.1136/bjophthalmol-2021-319666',
+        sourceHref: 'https://doi.org/10.1136/bjophthalmol-2021-319666',
+        alt: 'Grade of superposition against the normative curve and grade of asymmetry between the two eyelids',
+        body: 'These are two different questions about the same patient. GS measures how closely the eyelid matches the normal population: 100 % would be a perfect trace of the normative curve. GA measures how closely the patient\u2019s two eyelids match each other: 0 % would be identical. An eyelid can be highly symmetrical and still be far from the norm, and the other way round.' }
+    ].map((f, i) => ({
+      ...f,
+      hasSource: !!f.source,
+      sourceLabel: f.sourceLabel || '',
+      source: f.source || '',
+      sourceDoi: f.sourceDoi || '',
+      sourceHref: f.sourceHref || '#',
+      sectionStyle: 'padding: clamp(40px, 5vw, 76px) clamp(18px, 4vw, 56px); background: ' + (i % 2 ? '#111827' : '#0d1117') + (i % 2 ? '; border-top: 1px solid #2a3555; border-bottom: 1px solid #2a3555' : '')
+    }));
+
+    const rawTabs = [
+      { label: 'Heights', title: 'Contour heights', shots: [{ src: 'assets/09-results-heights.png', alt: 'Height parameters with normal ranges, distribution bars and classification', minWidth: '640px' }],
+        body: 'Every value comes with its normal range, a bar showing where it falls within the distribution, and its classification. There is no need to memorise thresholds: the program states whether the value is normal, borderline or pathological.' },
+      { label: 'Curvature', title: 'Curvature', shots: [{ src: 'assets/10-results-kappa.png', alt: 'The four curvature metrics reported with their normal ranges', minWidth: '640px' }],
+        body: 'The four curvature metrics — κ_max, κ_mean, κ_ratio and κ_SD — describe whether the contour is regular or whether it has peaks and areas of abnormal curvature.' },
+      { label: 'Peak & areas', title: 'Peak, areas and temporonasal symmetry', shots: [{ src: 'assets/11-results-peak.png', alt: 'Contour peak position, temporal and nasal areas and overlap with the normative curve', minWidth: '640px' }],
+        body: 'Where the highest point of the eyelid sits, how much area lies on each side of the pupillary axis, and how far the contour overlaps the normative curve.' },
+      { label: 'Clinical indices', title: 'Clinical indices', shots: [{ src: 'assets/12-results-indices.png', alt: 'Clinical indices condensed into a single figure with its classification', minWidth: '640px' }],
+        body: 'The indices condense dozens of metrics into a single figure from 0 to 1, with its classification. They are the summary you can take to the clinical record or to a results table.' },
+      { label: 'Bilateral symmetry', title: 'Bilateral symmetry', shots: [{ src: 'assets/13-results-bilateral.png', alt: 'Bilateral comparison of one eyelid against the mirrored contralateral eyelid', minWidth: '640px' }],
+        body: 'When both eyes are measured, the program compares one eyelid with the other — mirrored — and quantifies the patient\u2019s real asymmetry, which is a different question from the comparison against the norm.' },
+      { label: 'Graphs', title: 'Graphs', shots: [{ src: 'assets/14-results-graphs.png', alt: 'Contours over the 95 % normative band with first and second derivatives and the curvature curve', minWidth: '560px' }],
+        body: 'Both contours overlaid on the 95 % normative band, together with the first and second derivatives and the curvature curve. All in a single window.' },
+      { label: 'Lower eyelid', title: 'Lower eyelid', shots: [
+          { src: 'assets/15-lower-lid.png', alt: 'Lower eyelid contour marked on a clinical photograph', minWidth: '420px' },
+          { src: 'assets/16-lower-lid-results.png', alt: 'Lower eyelid results with MRD2, lower MPLD, lower peak and canthal tilt', minWidth: '320px' }],
+        body: 'The lower eyelid has its own workflow and its own adapted metrics: MRD2, lower MPLD, lower contour peak and canthal tilt.' },
+      { label: 'Pre-post', title: 'Pre-post comparison', shots: [{ src: 'assets/17-prepost.png', alt: 'Pre and post surgery measurement selection with per-parameter change', minWidth: '300px' }],
+        body: 'Two saved measurements of the same patient are selected — before and after surgery — and the program computes the change in every parameter and overlays both contours.' },
+      { label: 'Database', title: 'Database', shots: [
+          { src: 'assets/18-save-database.png', alt: 'Saving a measurement with its patient code and date', minWidth: '300px' },
+          { src: 'assets/19-database.png', alt: 'The local database listing saved measurements, searchable and exportable', minWidth: '560px' }],
+        body: 'Every measurement is saved with its patient code and date, and stays available to search, review, compare and export to Excel. The database lives on your own computer.' }
+    ];
+
+    const resultTabs = rawTabs.map((t, i) => ({
+      label: t.label,
+      pick: () => this.setState({ tab: i }),
+      style: [
+        'padding: 10px 16px', 'border-radius: 10px', 'font: inherit', 'font-size: 14.5px',
+        'font-weight: ' + (i === tab ? '600' : '500'), 'white-space: nowrap', 'cursor: pointer',
+        'transition: background 180ms ease, color 180ms ease, border-color 180ms ease',
+        'border: 1px solid ' + (i === tab ? '#4b83f0' : '#2a3555'),
+        'background: ' + (i === tab ? '#1e2845' : 'transparent'),
+        'color: ' + (i === tab ? '#e2e8f0' : '#94a3b8')
+      ].join('; ')
+    }));
+
+    const natural = { '15-lower-lid': 1187, '16-lower-lid-results': 654, '17-prepost': 351, '18-save-database': 519, '19-database': 1496, '20-step-guide': 1006 };
+    rawTabs.forEach(t => t.shots.forEach(s => {
+      const key = Object.keys(natural).find(k => s.src.indexOf(k) !== -1);
+      const w = key ? natural[key] : 0;
+      s.maxWidth = w && w < 1100 ? w + 'px' : '100%';
+      if (w && w < 560) s.minWidth = 'auto';
+    }));
+    const active = rawTabs[tab] || rawTabs[0];
+
+    return {
+      version, fileSize, platform, downloadUrl,
+      isOverview: page === 'overview',
+      isParams: page === 'params',
+      isResults: page === 'results',
+      isInstall: page === 'install',
+      navOverview: this.navStyle(page === 'overview'),
+      navParams: this.navStyle(page === 'params'),
+      navResults: this.navStyle(page === 'results'),
+      navInstall: this.navStyle(page === 'install'),
+      goOverview: this.go('overview'),
+      goParams: this.go('params'),
+      goResults: this.go('results'),
+      goInstall: this.go('install'),
+      zoom: this.zoom,
+      closeZoom: this.closeZoom,
+      hasZoom: !!zoomSrc,
+      zoomSrc: zoomSrc || '',
+      stats: [
+        { prefix: '', value: 50, suffix: '+', label: 'quantitative parameters per measurement' },
+        { prefix: '', value: 4, suffix: '', label: 'families: height, shape, symmetry, indices' },
+        { prefix: '<', value: 1, suffix: ' min', label: 'for a complete measurement' },
+        { prefix: '', value: 100, suffix: ' %', label: 'local — nothing leaves your computer' }
+      ],
+      families: [
+        { title: 'Contour height', icon: ico(['M4 18c4-8 8-11 12-11', 'M4 18h16', 'M12 7v11']),
+          body: 'Not only MRD1: radial MPLD and vertical MPLD (VMPLD) at several distances from the pupil centre. They allow a deeper, truer analysis of eyelid height.' },
+        { title: 'Contour shape', icon: ico(['M3 16c3-9 7-9 9-4s5 4 9-4']),
+          body: 'Purpose-built parameters for contour shape analysis. They objectively quantify irregularities, peaks and disturbances of curvature.' },
+        { title: 'Eyelid symmetry', icon: ico(['M12 3v18', 'M3 15c2-6 4-8 6-8', 'M21 15c-2-6-4-8-6-8']),
+          body: 'Parameters that quantify the symmetry between the patient\u2019s two eyelids.' },
+        { title: 'Clinical indices', icon: ico(['M4 20a8 8 0 1 1 16 0', 'M12 20l4.5-6']),
+          body: 'They summarise height, shape and symmetry globally in a single figure from 0 to 100 %. Easy to read.' }
+      ],
+      figures,
+      resultTabs,
+      activeTab: {
+        label: active.label, title: active.title, body: active.body, shots: active.shots,
+        gridStyle: active.shots.length > 1
+          ? 'display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; align-items: start;'
+          : 'display: grid; gap: 18px;'
+      },
+      installSteps: [
+        { n: '01', text: 'Download the installer from the button above.' },
+        { n: '02', text: 'Run the downloaded file.' },
+        { n: '03', text: 'Follow the installation wizard.' },
+        { n: '04', text: 'Open Smart Lid from the desktop or the start menu.' }
+      ],
+      measureSteps: [
+        { n: '01', text: 'Load the clinical photograph.' },
+        { n: '02', text: 'Choose the eye (OD, OS or both) and the fitting mode (Bézier or spline).' },
+        { n: '03', text: 'Mark the horizontal corneal diameter, which sets the scale in millimetres.' },
+        { n: '04', text: 'Mark the pupil centre.' },
+        { n: '05', text: 'Mark the eyelid contour points.' },
+        { n: '06', text: 'Repeat on the other eye if working bilaterally.' },
+        { n: '07', text: 'Press Compute metrics: every parameter and index appears.' },
+        { n: '08', text: 'Save the measurement to the database or export it to Excel.' }
+      ]
+    };
+  }
+}
+
+</script>
+</body>
+</html>
