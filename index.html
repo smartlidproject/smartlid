@@ -56,7 +56,7 @@
       <a href="#" onClick="{{ goInstall }}" style="{{ navInstall }}">Download &amp; install</a>
     </nav>
     <div style="margin-left: auto; display: flex; align-items: center; gap: 12px;">
-      <span style="display: none; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.2; white-space: nowrap; color: #4a5568;" data-nav="meta">v{{ version }} · {{ fileSize }}</span>
+      <span style="display: none; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.2; white-space: nowrap; color: #4a5568;" data-nav="meta">{{ navMeta }}</span>
       <a href="#" onClick="{{ goInstall }}" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 12px; white-space: nowrap; background: #4b83f0; color: #ffffff; font-weight: 600; font-size: 14.5px; text-decoration: none; transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;" style-hover="background: #5f92f4; transform: translateY(-2px); box-shadow: 0 8px 22px rgba(75,131,240,.28); color: #ffffff;">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"></path><path d="m7 12 5 5 5-5"></path><path d="M5 21h14"></path></svg>
         Download
@@ -250,7 +250,7 @@
           Download Smart Lid
         </a>
         <p style="margin: 16px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: #4a5568;">Free · No sign-up · No user account</p>
-        <p style="margin: 8px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: #4a5568;">v{{ version }} · {{ fileSize }} · {{ platform }}</p>
+        <p style="margin: 8px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: #4a5568;">{{ releaseMeta }}</p>
       </div>
     </section>
   </main>
@@ -354,7 +354,7 @@
             Download Smart Lid
           </a>
           <p style="margin: 16px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: #4a5568;">Free · No sign-up · No user account</p>
-          <p style="margin: 8px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: #4a5568;">v{{ version }} · {{ fileSize }} · {{ platform }}</p>
+          <p style="margin: 8px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 13.5px; color: #4a5568;">{{ releaseMeta }}</p>
         </div>
         <div style="padding: 30px; background: #1a2035; border: 1px solid #2a3555; border-radius: 16px;">
           <h2 style="margin: 0 0 18px; font-size: 20px; letter-spacing: -0.02em; font-weight: 700;">How to install Smart Lid</h2>
@@ -458,7 +458,7 @@
 </div>
 
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;version&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;1.0&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Release&quot;},&quot;fileSize&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;installer size TBC&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Release&quot;},&quot;platform&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Windows 10/11&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Release&quot;},&quot;downloadUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;#&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Release&quot;},&quot;motion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;full&quot;,&quot;reduced&quot;],&quot;default&quot;:&quot;full&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Behaviour&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;version&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;1.0.0&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Release&quot;},&quot;fileSize&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Release&quot;},&quot;platform&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Windows 10/11&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Release&quot;},&quot;downloadUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://github.com/smartlidproject/smartlid/releases/download/smartlid1.0/SmartLid_Setup_v1.0.0.exe&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Release&quot;},&quot;motion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;full&quot;,&quot;reduced&quot;],&quot;default&quot;:&quot;full&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Behaviour&quot;}}">
 const ico = d => React.createElement('svg', { width: 26, height: 26, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2.75, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true' },
   d.map((p, i) => React.createElement('path', { key: i, d: p })));
 
@@ -572,10 +572,13 @@ class Component extends DCLogic {
 
   renderVals() {
     const { page, tab, zoomSrc } = this.state;
-    const version = this.props.version ?? '1.0';
-    const fileSize = this.props.fileSize ?? 'installer size TBC';
+    const version = this.props.version ?? '1.0.0';
+    const fileSize = this.props.fileSize ?? '';
     const platform = this.props.platform ?? 'Windows 10/11';
-    const downloadUrl = this.props.downloadUrl ?? '#';
+    const downloadUrl = this.props.downloadUrl ?? 'https://github.com/smartlidproject/smartlid/releases/download/smartlid1.0/SmartLid_Setup_v1.0.0.exe';
+    const parts = [('v' + version), fileSize, platform].filter(x => x && String(x).trim());
+    const releaseMeta = parts.join(' · ');
+    const navMeta = parts.slice(0, 2).join(' · ');
 
     const figures = [
       { src: 'assets/04-kappa.png', title: 'κ · contour curvature',
@@ -655,7 +658,7 @@ class Component extends DCLogic {
     const active = rawTabs[tab] || rawTabs[0];
 
     return {
-      version, fileSize, platform, downloadUrl,
+      version, fileSize, platform, downloadUrl, releaseMeta, navMeta,
       isOverview: page === 'overview',
       isParams: page === 'params',
       isResults: page === 'results',
