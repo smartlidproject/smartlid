@@ -458,7 +458,7 @@
 </div>
 
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;version&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;1.0.0&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Release&quot;},&quot;fileSize&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Release&quot;},&quot;platform&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Windows 10/11&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Release&quot;},&quot;downloadUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://github.com/smartlidproject/smartlid/releases/download/smartlid1.0/SmartLid_Setup_v1.0.0.exe&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Release&quot;},&quot;motion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;full&quot;,&quot;reduced&quot;],&quot;default&quot;:&quot;full&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Behaviour&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;version&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;1.0.1&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Release&quot;},&quot;fileSize&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Release&quot;},&quot;platform&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Windows 10/11&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Release&quot;},&quot;downloadUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://github.com/smartlidproject/smartlid/releases/download/smartlid1.0.1/SmartLid_Setup_v1.0.1.exe&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Release&quot;},&quot;motion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;full&quot;,&quot;reduced&quot;],&quot;default&quot;:&quot;full&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Behaviour&quot;}}">
 const ico = d => React.createElement('svg', { width: 26, height: 26, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2.75, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': 'true' },
   d.map((p, i) => React.createElement('path', { key: i, d: p })));
 
@@ -572,10 +572,10 @@ class Component extends DCLogic {
 
   renderVals() {
     const { page, tab, zoomSrc } = this.state;
-    const version = this.props.version ?? '1.0.0';
+    const version = this.props.version ?? '1.0.1';
     const fileSize = this.props.fileSize ?? '';
     const platform = this.props.platform ?? 'Windows 10/11';
-    const downloadUrl = this.props.downloadUrl ?? 'https://github.com/smartlidproject/smartlid/releases/download/smartlid1.0/SmartLid_Setup_v1.0.0.exe';
+    const downloadUrl = this.props.downloadUrl ?? 'https://github.com/smartlidproject/smartlid/releases/download/smartlid1.0.1/SmartLid_Setup_v1.0.1.exe';
     const parts = [('v' + version), fileSize, platform].filter(x => x && String(x).trim());
     const releaseMeta = parts.join(' · ');
     const navMeta = parts.slice(0, 2).join(' · ');
